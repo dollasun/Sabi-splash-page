@@ -166,6 +166,46 @@
     });
   });
 
+  /* ---------------- Kit: legend highlights its item in the illustration ---------------- */
+  const kitFig = $(".kit-figure");
+  if (kitFig) {
+    const legend = $$(".kit-legend li", kitFig);
+    const focusItem = k => {
+      if (k) kitFig.dataset.focus = k; else delete kitFig.dataset.focus;
+      legend.forEach(li => li.classList.toggle("on", li.dataset.k === k));
+    };
+    legend.forEach(li => {
+      li.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") focusItem(li.dataset.k); });
+      li.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") focusItem(null); });
+      // Touch: tap a legend item to spotlight it, tap again to clear
+      li.addEventListener("click", () => focusItem(kitFig.dataset.focus === li.dataset.k ? null : li.dataset.k));
+    });
+    $$(".k-item, .k-pin", kitFig).forEach(g => {
+      g.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") focusItem(g.dataset.k); });
+      g.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") focusItem(null); });
+    });
+    // After the entrance stagger, drop the delays so highlighting responds instantly
+    const settle = () => setTimeout(() => kitFig.classList.add("settled"), 1800);
+    if (kitFig.classList.contains("in")) settle();
+    else new MutationObserver((_, mo) => {
+      if (kitFig.classList.contains("in")) { settle(); mo.disconnect(); }
+    }).observe(kitFig, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  /* ---------------- Links that open a specific FAQ answer ---------------- */
+  document.addEventListener("click", e => {
+    const link = e.target.closest("[data-open-qa]");
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    const panelEl = document.getElementById(link.dataset.openQa);
+    const qa = panelEl && panelEl.closest(".qa");
+    if (!qa) return;
+    e.preventDefault();
+    const btn = $(".qa-q", qa);
+    btn.setAttribute("aria-expanded", "true");
+    qa.classList.add("open");
+    scrollToTarget(qa, () => btn.focus({ preventScroll: true }));
+  });
+
   /* ---------------- Join modal ---------------- */
   const modal = $("#join-modal");
   const panel = $(".modal-panel", modal);
