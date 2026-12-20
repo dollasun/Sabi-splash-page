@@ -172,8 +172,8 @@
 
         <figure class="kit-figure" data-reveal>
           <div class="kit-stage">
-            <svg class="kit-art" viewBox="18 30 604 548" role="img" aria-labelledby="kit-art-title">
-              <title id="kit-art-title">The sabi. kit, opened and seen from above: four rapid test cassettes, a urine collection cup, a sample tube, a step-by-step guide, two safety lancets, two alcohol wipes and a sealed return bag, each in its own recess of a moulded insert.</title>
+            <div class="kit-peek" aria-hidden="true"></div>
+            <svg class="kit-art" viewBox="18 30 604 548" role="img" aria-label="The sabi. kit, opened and seen from above, with seven numbered items. Use the list below the picture to explore each one.">
               <defs>
                 <filter id="k-sh-box" x="-10%" y="-10%" width="120%" height="130%">
                   <feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#2B2522" flood-opacity=".16"/>
@@ -337,7 +337,7 @@
               </g>
 
               <!-- Callouts -->
-              <g class="k-pins" font-family="Lora,Georgia,serif" font-size="12.5" text-anchor="middle">
+              <g class="k-pins" aria-hidden="true" font-family="Lora,Georgia,serif" font-size="12.5" text-anchor="middle">
                 <g class="k-pin" data-k="1"><circle cx="84" cy="90" r="13"/><text x="84" y="94.5">1</text></g>
                 <g class="k-pin" data-k="2"><circle cx="384" cy="104" r="13"/><text x="384" y="108.5">2</text></g>
                 <g class="k-pin" data-k="3"><circle cx="560" cy="104" r="13"/><text x="560" y="108.5">3</text></g>
@@ -351,14 +351,15 @@
 
           <figcaption>
             <ol class="kit-legend" aria-label="In the box">
-              <li data-k="1"><span class="kit-n" aria-hidden="true">1</span>Four rapid tests</li>
-              <li data-k="2"><span class="kit-n" aria-hidden="true">2</span>Urine collection cup</li>
-              <li data-k="3"><span class="kit-n" aria-hidden="true">3</span>Sample tube</li>
-              <li data-k="4"><span class="kit-n" aria-hidden="true">4</span>Step-by-step guide</li>
-              <li data-k="5"><span class="kit-n" aria-hidden="true">5</span>Safety lancets</li>
-              <li data-k="6"><span class="kit-n" aria-hidden="true">6</span>Alcohol wipes</li>
-              <li data-k="7"><span class="kit-n" aria-hidden="true">7</span>Sealed return bag</li>
+              <li><button type="button" class="kit-key" data-k="1"><span class="kit-n" aria-hidden="true">1</span>Four rapid tests</button></li>
+              <li><button type="button" class="kit-key" data-k="2"><span class="kit-n" aria-hidden="true">2</span>Urine collection cup</button></li>
+              <li><button type="button" class="kit-key" data-k="3"><span class="kit-n" aria-hidden="true">3</span>Sample tube</button></li>
+              <li><button type="button" class="kit-key" data-k="4"><span class="kit-n" aria-hidden="true">4</span>Box &amp; guide</button></li>
+              <li><button type="button" class="kit-key" data-k="5"><span class="kit-n" aria-hidden="true">5</span>Safety lancets</button></li>
+              <li><button type="button" class="kit-key" data-k="6"><span class="kit-n" aria-hidden="true">6</span>Alcohol wipes</button></li>
+              <li><button type="button" class="kit-key" data-k="7"><span class="kit-n" aria-hidden="true">7</span>Sealed return bag</button></li>
             </ol>
+            <p class="kit-tip"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="2.2" fill="currentColor"/></svg><span class="tip-hover">Hover to preview, click to explore</span><span class="tip-touch">Tap any item to take a closer look</span></p>
           </figcaption>
         </figure>
 
@@ -483,6 +484,37 @@
     </div>
   </footer>
 
+  <!-- KIT LIGHTBOX -->
+  <dialog class="lb" id="kit-lb" aria-labelledby="lb-title">
+    <div class="lb-scrim" data-lb-close></div>
+    <div class="lb-panel" role="document">
+      <div class="lb-stage" id="lb-stage">
+        <div class="lb-sheen" aria-hidden="true"></div>
+        <div class="lb-scene" id="lb-scene"></div>
+        <p class="lb-hint" id="lb-hint" aria-hidden="true"></p>
+        <button class="lb-act" id="lb-act" type="button"><span class="lb-act-dot" aria-hidden="true"></span><span id="lb-act-t"></span></button>
+      </div>
+      <button class="lb-close" type="button" data-lb-close aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="lb-info" id="lb-info">
+        <p class="lb-count" id="lb-count"></p>
+        <h2 id="lb-title"></h2>
+        <p class="lb-line" id="lb-line"></p>
+        <div class="lb-chips" id="lb-chips" hidden></div>
+        <p class="lb-body" id="lb-body"></p>
+        <ul class="lb-facts" id="lb-facts"></ul>
+        <div class="lb-nav">
+          <button class="lb-arrow" type="button" id="lb-prev" aria-label="Previous item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5m4-4-4 4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="lb-dots" id="lb-dots"></div>
+          <button class="lb-arrow" type="button" id="lb-next" aria-label="Next item"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <p class="lb-fine">Planned kit contents at launch.</p>
+      </div>
+      <p class="lb-live" id="lb-live" aria-live="polite"></p>
+    </div>
+  </dialog>
+
   <!-- JOIN MODAL -->
   <dialog class="modal" id="join-modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
     <div class="modal-scrim" data-close-join></div>
@@ -571,5 +603,6 @@
 
   <script src="/waitlist-form.js" defer></script>
   <script src="/main.js" defer></script>
+  <script src="/kit.js" defer></script>
 </body>
 </html>
